@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Mobil - CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Aplikasi Rental Mobil</h1>
+    <nav>
+      <button class="tab active" onclick="showTab('customers', this)">Customers</button>
+      <button class="tab" onclick="showTab('cars', this)">Cars</button>
+      <button class="tab" onclick="showTab('rentals', this)">Rentals</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="content active">
+      <h2>Customers</h2>
+
+      <form id="customerForm">
+        <input type="text" id="custName" placeholder="Nama" required>
+        <input type="text" id="custPhone" placeholder="No HP" required>
+        <input type="text" id="custAddress" placeholder="Alamat" required>
+        <button type="submit">Tambah</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>No HP</th>
+            <th>Alamat</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="customerTable"></tbody>
+      </table>
+    </section>
+
+    <!-- CARS -->
+    <section id="cars" class="content">
+      <h2>Cars</h2>
+
+      <form id="carForm">
+        <input type="text" id="carBrand" placeholder="Brand" required>
+        <input type="text" id="carType" placeholder="Type" required>
+        <input type="text" id="carPlate" placeholder="Plate" required>
+        <input type="number" id="carPrice" placeholder="Harga / Hari" required>
+        <button type="submit">Tambah</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Brand</th>
+            <th>Type</th>
+            <th>Plate</th>
+            <th>Price/Day</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="carTable"></tbody>
+      </table>
+    </section>
+
+    <!-- RENTALS -->
+    <section id="rentals" class="content">
+      <h2>Rentals</h2>
+
+      <form id="rentalForm">
+        <select id="rentalCustomer" required></select>
+        <select id="rentalCar" required></select>
+        <input type="date" id="startDate" required>
+        <input type="date" id="endDate" required>
+        <button type="submit">Tambah Rental</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Car</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Total Price</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="rentalTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
